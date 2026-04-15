@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linkplay.com</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background-color: #2B2F36;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.card {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card p {
+    color: white;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+}
+
+.card small {
+    color: #cbd5f5;
+    font-size: 13px;
+}
+
+.custom-navbar {
+    background-color: #2E3A59;
+    height: 100px;
+    position: relative;
+}
+
+.navbar {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.logo {
+    height: 160px;
+    position: absolute;
+    left: 7px;
+    top: 47%;
+    transform: translateY(-50%);
+}
+
+.search-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+}
+
+.search-container input {
+    width: 100%;
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    padding-left: 40px;
+}
+
+.icon {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.Username {
+    font-size: 26px;
+    margin-left: auto;
+    text-align: right;
+}
+
+.games-pic {
+    width: 200px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.col-md-3 {
+    display: flex;
+    justify-content: center;
+}
+
+.menu-btn {
+    position: absolute;
+    left: 30px;
+    top: 150px; 
+    width: 50px;
+    height: 50px;
+    background-color: #2E3A59;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 1.0s;
+}
+
+.menu-btn:hover {
+    background-color: #3b4a6b;
+}
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 998;
+}
+
+#toggle-sidebar:checked ~ .overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar {
+    position: fixed;
+    top: 100px;
+    bottom: 0;  
+    left: -250px;
+    width: 220px;
+    background-color: #1f2937;
+    padding: 20px 12px;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+#toggle-sidebar:checked ~ .sidebar {
+    left: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;              
+    justify-content: space-evenly;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar ul li:hover {
+    background-color: #374151;
+}
+
+.footer {
+    background: linear-gradient(135deg, #2E3A59, #1f2937);
+    padding: 50px 0;
+}
+
+.footer-right {
+    text-align: right;
+    color: #cbd5f5;
+}
+
+.footer-right h5 {
+    margin-bottom: 15px;
+    color: white;
+}
+
+.footer-right p {
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.footer-right p:hover {
+    color: #60a5fa;
+    transform: translateX(-5px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark px-3 custom-navbar">
+
+    <img src="GAMES/LOGO 1.png" class="logo">
+
+    <div class="search-container">
+        <span class="icon">🔍</span>
+        <input type="search" placeholder="Search Bar">
+    </div>
+
+    <h1 class="Username"><b> AGUS </b><br><b> KESEIMBANGAN </b></h1>   
+    <img src="GAMES/AGUS KESEIMBANGAN.jpg" class="profile-pic">
+
+</nav>
+
+<!-- Sidebar Button -->
+<input type="checkbox" id="toggle-sidebar" hidden>
+
+<label for="toggle-sidebar" class="menu-btn">☰</label>
+
+<label for="toggle-sidebar" class="overlay"></label>
+
+<div class="sidebar">
+<ul>
+    <li> Category</li>
+    <li> Price Range</li>
+    <li>
+        <a href="TodayPromo.html" class="text-decoration-none text-white">
+            Today's Promo
+        </a>
+    </li>
+    <li> Wishlist</li>
+    <li> Purchase History</li>
+    <li> Call Center</li>
+</ul>
+</div>
+
+<!-- Games -->
+<div class="container mt-4">
+    <h3>TRENDING GAMES</h3>
+
+    <div class="row g-4">
+
+    <div class="col-md-3">
+        <a href="Game.html" class="text-decoration-none text-white">
+        <div class="card p-2">
+            <img src="GAMES/Re.jpg" class="games-pic">
+            <p>RESIDENT EVIL: Requiem</p>
+            <small>Rp 65.000</small>
+        </div>
+        </a>
+    </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/ThT.jpg" class="games-pic">
+                <p>TheoTown</p>
+                <small>Rp 30.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/Forza.jpg" class="games-pic">
+                <p>Forza Horizon 6</p>
+                <small>Rp 65.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/RDR2.jpg" class="games-pic">
+                <p>Red Dead Redemption 2</p>
+                <small>Rp 65.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/Solev.jpg" class="games-pic">
+                <p>Solo Leveling Arise Overdrive</p>
+                <small>Rp 45.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/SH2.jpg" class="games-pic">
+                <p>Silent Hill F</p>
+                <small>Rp 30.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/R.jpg" class="games-pic">
+                <p>R.E.P.O</p>
+                <small>Rp 30.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/2K26.jpg" class="games-pic">
+                <p>2K26</p>
+                <small>Rp 40.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/SPM 2.jpg" class="games-pic">
+                <p>Marvel: Spider-Man 2</p>
+                <small>Rp 50.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/UIU.png" class="games-pic">
+                <p>Upin & Ipin Universe</p>
+                <small>Rp 30.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/GHST.jpg" class="games-pic">
+                <p>GHOST OF YOTEI</p>
+                <small>Rp 35.000</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-2">
+                <img src="GAMES/HWL.jpg" class="games-pic">
+                <p>HOGWARTS LEGACY</p>
+                <small>Rp 30.000</small>
+            </div>
+        </div>
+
+<!-- Footer -->
+    <footer class="footer mt-5">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-6">
+                <h4>LinkPlay</h4>
+
+                <p class="desc">
+                    Platform digital untuk menemukan dan membeli game populer dengan cepat.
+                    Jelajahi berbagai genre, temukan game trending, dan nikmati promo menarik 
+                    dengan pengalaman yang modern dan responsif.
+                </p>
+
+                <div class="contact">
+                    <p>Email: bryant01@student.ciputra.ac.id</p>
+                    <p>Instagram: <a href="https://www.instagram.com/ryaannttt" target="_blank" style="color:#60a5fa;">@ryaannttt</a></p>
+                </div>
+            </div>
+
+            <div class="col-md-6 footer-right">
+                <h5>Explore</h5>
+                <p>🔥 Trending Games</p>
+                <p>🎮 New Releases</p>
+                <p>💸 Best Deals</p>
+                <p>⭐ Top Rated</p>
+            </div>
+
+        </div>
+
+        <p class="copyright mt-4">
+            © 2026 LinkPlay. All Rights Reserved.<br>
+            Designed for portfolio & educational purposes.
+        </p>
+    </div>
+</footer>
+
+    </div>
+</div>
+
+</body>
+</html>
